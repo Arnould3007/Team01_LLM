@@ -1,0 +1,15 @@
+# Python environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Secrets: never commit API keys
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Note: outputs/ is NOT ignored on purpose, the result files are deliverables.

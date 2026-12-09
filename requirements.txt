@@ -1,0 +1,5 @@
+# Shared PA1 R1A + PA2 R1B; Python 3.10–3.12
+pytest>=8,<10
+pydantic>=2.7,<3
+openai>=1.50,<3
+# PA3 optional: numpy>=1.26,<3 and faiss-cpu>=1.8,<2
