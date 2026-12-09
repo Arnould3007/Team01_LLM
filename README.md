@@ -2,7 +2,7 @@
 
 **Team:** Arnould, Gio, Susanna
 **Course:** LLM Fundamentals: Prompting & API Integration, Albert School, MSc 1
-**Due:** 10 December 2026, end of business
+**Due:** Friday 11 December 2026, end of day (moved from 10 December)
 **Model for all labs:** Google Gemini (free tier), called through the OpenAI-compatible endpoint. One model for everything, because PA3's output feeds PA4.
 
 PA1 is individual and submitted separately by each member.
