@@ -1,0 +1,43 @@
+{
+  "label": "pa3_susanna",
+  "n_questions": 25,
+  "modes": [
+    "live"
+  ],
+  "hit_at_3": 25,
+  "n_generated": 25,
+  "exact_match": 0,
+  "mean_token_f1": 0.4567,
+  "key_fact_correct": 24,
+  "has_citation": 25,
+  "citations_subset_of_retrieved": 25,
+  "cites_gold_source": 25,
+  "critical_citation_failures": 0,
+  "abstained": 0,
+  "auto_correct_and_grounded": 24,
+  "latency_n": 0,
+  "tokens_n": 0,
+  "integrity_problems": [],
+  "gates": [
+    [
+      "Retrieval hit@3 >= 90%",
+      "25/25 = 100%",
+      "PASS"
+    ],
+    [
+      "Correct AND grounded >= 90% (automatic proxy; confirm manually)",
+      "24/25 = 96%",
+      "PASS"
+    ],
+    [
+      "No critical citation failure (cited ID not retrieved)",
+      "0",
+      "PASS"
+    ],
+    [
+      "Latency/cost budget agreed and met",
+      "NOT RUN: no latency telemetry in PA3 file",
+      "NOT RUN"
+    ]
+  ]
+}

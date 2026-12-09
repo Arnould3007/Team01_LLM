@@ -24,6 +24,7 @@ All numbers are **OBSERVED** from live calls on the 25-question golden set, unle
 | A | 23/25 | 8 | 7/25 (28%) | 0 | 16 | 3443 / 10702 ms | 4417 / 370 |
 | B | 25/25 | 15 | 15/25 (60%) | 0 | 9 | 5252 / 16412 ms | 4303 / 650 |
 | C | 25/25 | 9 | 9/25 (36%) | 0 | 14 | 4162 / 16303 ms | 6339 / 343 |
+| **PA3 (Susanna)** | 25/25 | 24 | **24/25 (96%)** | 0 | 0 | NOT RUN | NOT RUN |
 | **D** | **25/25** | **25** | **25/25 (100%)** | **0** | **0** | **2841 / 8419 ms*** | 7209 / 727 |
 
 - **Scoring note:** A/B/C were re-scored after the yes/no check was widened. A manual review found that Q06 and Q12 had been wrongly marked wrong. The answers themselves are unchanged.
@@ -64,16 +65,16 @@ All numbers are **OBSERVED** from live calls on the 25-question golden set, unle
 ## 6. Decision: **ITERATE** (then a supervised pilot)
 D passes every gate on the golden set, but we don't recommend shipping yet, for four reasons:
 1. The D fix was designed after we inspected failures on the same 25 questions. No held-out set confirms it, so overfitting to this golden set is possible.
-2. Susanna's actual PA3 output has not been scored yet [PENDING: re-run pa4_eval on outputs/pa3_answers.jsonl].
+2. Susanna's actual PA3 output (branch susanna/pa3, commit aaf8ca8) scores **24/25 correct & grounded** (hit@3 25/25, citations 25/25, 0 critical failures, 0 abstentions). Her pipeline already puts the supplier name in the prompt, so she fixed the same root cause independently. The one miss is Q05: it cites CTR-004::TERMINATION instead of naming "Delta Support". Her file has no latency or token fields, so latency and cost for PA3 are NOT RUN. This is strong evidence, but it is still the same 25 questions.
 3. The human calibration of the judge is not done yet.
 4. n = 25, and only 5 attacks were tried.
 
 **Next 3 actions**
-1. Put the supplier and section names into the PA3 pipeline's context (one line in `src/pipeline.py`), then re-run PA3.
+1. Keep the supplier name in the context (already in Susanna's PA3 and in D), and add latency and token logging to the PA3 run.
 2. Validate on a fresh held-out set of 25 or more questions, including unanswerable ones, and re-run the injection suite with paraphrased attacks.
 3. If the gates still pass, run a **supervised pilot**: a human reviews every answer. Never use it for unattended legal review.
 
 ## Labels
 - **SIMULATED:** the school fixture runs in pa4_standalone/outputs (basic 0.80 / grounded 0.88 / guarded 1.00 EM) and the 100-request cache simulation (80% hit rate).
 - **OBSERVED:** everything in sections 3, 4 and 5.
-- **NOT RUN:** human vs judge agreement, and the evaluation of Susanna's PA3 file.
+- **NOT RUN:** human vs judge agreement, and latency and cost for Susanna's PA3 run (her file has no telemetry).
