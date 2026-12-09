@@ -7,11 +7,11 @@ from .pipeline import DATA, OUT, rows, write_csv
 
 BASELINE_NOTES = {
     "Q04": "Expected Aurora SECURITY is retrieved alongside Cedar and Delta SECURITY. "
-           "Keep supplier metadata in the prompt to reduce wrong-contract attribution.",
+           "Live retrieval still included Delta SECURITY. The answer cited Aurora and preserved both timing qualifiers.",
     "Q15": "Aurora supplier match boosted all five sections. The exact TERMINATION "
-           "heading tied FEES on word overlap and sorted later. Weight the section heading.",
+           "heading tied FEES on word overlap and sorted later. Semantic retrieval ranked TERMINATION first.",
     "Q20": "Cedar supplier match boosted all five sections. Boilerplate matches like "
-           "'the' or 'of' tied or outranked the heading. Downweight stopwords and weight headings.",
+           "'the' or 'of' tied or outranked the heading. Semantic retrieval ranked TERMINATION first.",
 }
 
 
@@ -62,10 +62,16 @@ def build(out=OUT):
         audit.append(dict(question_id=key, answer=answer, retrieved_ids=ids,
                           cited_ids=CITATION.findall(answer or ""), citation_id_validity=validity,
                           raw_answer=gen.get("raw_answer"), raw_citation_status=gen.get("raw_citation_status"),
-                          claim_level_support=support, review_notes=review.get("review_notes")))
+                          claim_level_support=support, review_notes=review.get("review_notes"),
+                          supporting_excerpt=review.get("supporting_excerpt"),
+                          review_origin=review.get("review_origin"),
+                          human_verification=review.get("human_verification")))
         review_queue.append(dict(question_id=key, answer=answer, retrieved_ids=ids,
                                  claim_level_support=review.get("claim_level_support"),
-                                 review_notes=review.get("review_notes")))
+                                 review_notes=review.get("review_notes"),
+                                 supporting_excerpt=review.get("supporting_excerpt"),
+                                 review_origin=review.get("review_origin"),
+                                 human_verification=review.get("human_verification")))
     write_csv(out / "pa3_comparison.csv", comparison)
     write_csv(out / "pa3_citation_audit.csv", audit)
     if answers and not manual_file.exists():
@@ -77,14 +83,23 @@ def build(out=OUT):
         metrics[method] = {"status": "OBSERVED" if count else "NOT RUN",
                            "n": count, "hits": hits if count else None,
                            "hit_at_3": hits / count if count else None}
+    if semantic:
+        metrics["hit_at_3_gain_percentage_points"] = round(
+            100 * (metrics["semantic"]["hit_at_3"] - metrics["lexical"]["hit_at_3"]), 2
+        )
+    reviewed = [r for r in audit if r["claim_level_support"] not in ("NOT RUN", "PENDING MANUAL REVIEW")]
     metrics["generation"] = {"status": "OBSERVED" if answers else "NOT RUN",
                              "n": len(answers),
                              "citation_status_counts": {
                                  status: sum(r["citation_id_validity"] == status for r in audit)
                                  for status in sorted({r["citation_id_validity"] for r in audit})
                              } if answers else None,
-                             "manual_reviewed": sum(r["claim_level_support"] not in
-                                                    ("NOT RUN", "PENDING MANUAL REVIEW") for r in audit)}
+                             "claim_reviewed": len(reviewed),
+                             "claim_support_counts": {
+                                 status: sum(r["claim_level_support"] == status for r in reviewed)
+                                 for status in sorted({r["claim_level_support"] for r in reviewed})
+                             },
+                             "human_verified": sum(r["human_verification"] == "VERIFIED" for r in reviewed)}
     (out / "pa3_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     return metrics
 

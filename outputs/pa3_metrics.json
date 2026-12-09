@@ -6,15 +6,22 @@
     "hit_at_3": 0.92
   },
   "semantic": {
-    "status": "NOT RUN",
-    "n": 0,
-    "hits": null,
-    "hit_at_3": null
+    "status": "OBSERVED",
+    "n": 25,
+    "hits": 25,
+    "hit_at_3": 1.0
   },
+  "hit_at_3_gain_percentage_points": 8.0,
   "generation": {
-    "status": "NOT RUN",
-    "n": 0,
-    "citation_status_counts": null,
-    "manual_reviewed": 0
+    "status": "OBSERVED",
+    "n": 25,
+    "citation_status_counts": {
+      "VALID": 25
+    },
+    "claim_reviewed": 25,
+    "claim_support_counts": {
+      "SUPPORTED": 25
+    },
+    "human_verified": 0
   }
 }
