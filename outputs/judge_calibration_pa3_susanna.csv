@@ -1,0 +1,6 @@
+question_id,answer,human_factual_accuracy,human_grounding,human_citation_usefulness,human_abstention,judge_factual_accuracy,judge_grounding,judge_citation_usefulness,judge_abstention,abs_diff_sum,pairwise_order_consistent,judge_status
+Q01,"Aurora Cloud Systems' annual fixed fee is EUR 120,000 [CTR-001::FEES].",,,,,5,5,5,,,True,RUN
+Q05,Customer has a convenience termination option under CTR-004::TERMINATION [CTR-004::TERMINATION].,,,,,3,5,5,,,False,RUN
+Q06,"No, the variable charges for Evergreen AI are not capped (""No contractual cap on variable charges"") [CTR-005::FEES].",,,,,5,5,5,,,True,RUN
+Q13,"Based on the provided contract excerpts, the term section of Aurora Cloud Systems states that the initial term is 24 months, ending 2027-12-31, and that renewal is not automatic, requiring a written agreement 60 days in advance [CTR-001::TERM].",,,,,5,5,5,,,True,RUN
+Q20,The termination section of Cedar Networks GmbH states that the supplier has 20 days to cure a material breach after receiving written notice [CTR-003::TERMINATION].,,,,,5,5,5,,,True,RUN

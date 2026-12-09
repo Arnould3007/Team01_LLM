@@ -32,7 +32,7 @@ All numbers are **OBSERVED** from live calls on the 25-question golden set, unle
 - **\*Latency for D** may be slightly inflated: two runs overlapped for about 3 minutes after the Mac went offline. Accuracy is not affected.
 
 **Pareto:**
-- D dominates B and C: better quality and lower latency, at the price of more input tokens (cost is USD 0 on the free tier).
+- At USD 0 billed, D beats B and C on quality and latency. On a paid tier it would use ~1.7× B's input tokens (7,209 vs 4,303) for +10 correct answers, so it does not strictly dominate under our own definition (no worse on quality, cost and latency).
 - A has the lowest token use but the worst quality.
 
 **Root cause of the B and C failures:**
@@ -59,8 +59,15 @@ All numbers are **OBSERVED** from live calls on the 25-question golden set, unle
   - order swapped on every pair;
   - length explicitly excluded from quality;
   - 5 human labels for calibration.
-- **Order sensitivity:** in 2 of 5 pairs, the verdict changed when the order was swapped. That is position bias, so the judge is used as a secondary signal only.
-- **Human vs judge agreement:** NOT RUN until the human_* columns in judge_calibration.csv are filled in.
+- **Judge on Susanna's PA3** (gemini-3.1-flash-lite, Q01/Q05/Q06/Q13/Q20, 15 live calls, 0 errors):
+  - 4/5 answers scored 5/5/5.
+  - Q05 scored 3 on factual accuracy (contract named by ID, not as "Delta Support"). The automatic check flags the same answer.
+- **Order sensitivity:**
+  - Susanna vs D: 4/5 pairs were order-consistent; the one flip was Q05.
+  - Earlier run on variant B vs C: 3/5 (files `judge_*_B`).
+  - Because of this position bias, the judge is used as a secondary signal only.
+- **Judge blind spot:** the judge's evidence is built from clause text without supplier names, the same gap fixed in D. Adding them is a next step.
+- **Human vs judge agreement:** NOT RUN until the human_* columns in judge_calibration_pa3_susanna.csv are filled in.
 
 ## 6. Decision: **ITERATE** (then a supervised pilot)
 D passes every gate on the golden set, but we don't recommend shipping yet, for four reasons:
