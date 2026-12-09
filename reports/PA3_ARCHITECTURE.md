@@ -1,0 +1,11 @@
+# PA3 architecture
+
+**Data.** The offline and live branches read the same 25 canonical sections and golden questions. Each result keeps the question ID, original question, expected source ID, returned source IDs, hit flag, answer and mode. Expected answers never enter the generation prompt.
+
+**Lexical path.** The supplied word-overlap scorer matches unique lowercased tokens from the question against the section text and metadata. Exact full supplier or contract ID matches get a fixed bonus. Sorting by descending score and ascending source ID makes ties reproducible. The baseline writes `outputs/pa3_lexical.jsonl` with null answers.
+
+**Semantic path.** Gemini text embeddings use the team's OpenAI-compatible endpoint. Google documents `gemini-embedding-001` for text embeddings on that endpoint. The school guide's `text-embedding-3-small` belongs to OpenAI. The runner requests each unique document and question vector and checkpoints each result. It rejects zero and nonfinite vectors, L2-normalizes the document and query matrices, adds the documents to a single FAISS `IndexFlatIP`, and returns three results per query. Unit-length inner product equals cosine similarity. The independent semantic retrieval file is saved before generation. [Google compatibility guide](https://ai.google.dev/gemini-api/docs/openai#embeddings)
+
+**Generation and output.** A separate system message defines restricted evidence use, exact inline citations and abstention. The question and top-three attributed excerpts enter as JSON data. `gemini-3.5-flash-lite` answers at temperature zero. Citation membership provides a mechanical check before the complete 25-row JSONL is atomically installed as `outputs/pa3_answers.jsonl`. A local SQLite checkpoint keys results by endpoint and request payload. The SDK handles bounded transient retries.
+
+**Evaluation.** The comparison script joins on canonical question IDs, independently computes single-source Hit@3 and writes citation audit rows. A manual reviewer checks each atomic claim and its cited evidence, plus whether an abstention is justified. The synthetic security control and attacked excerpt produce separate records and use no real credentials in the prompt.

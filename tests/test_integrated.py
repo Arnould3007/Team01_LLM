@@ -12,6 +12,14 @@ class IntegratedTests(unittest.TestCase):
  def test_pa2(self):self.assertEqual(pa2()['records'],25)
  def test_pa3(self):self.assertEqual(pa3()['questions'],25)
  def test_pa4(self):
-  pa3();m=pa4();self.assertEqual(m['questions'],25);self.assertEqual(m['scored_generation_count'],0)
+  from tempfile import TemporaryDirectory
+  from unittest.mock import patch
+  with TemporaryDirectory() as directory, patch('src.pipeline.OUT', Path(directory)):
+   pa3()
+   lexical = Path(directory) / 'pa3_lexical.jsonl'
+   lexical.rename(Path(directory) / 'pa3_answers.jsonl')
+   m=pa4()
+   self.assertEqual(m['questions'],25)
+   self.assertEqual(m['scored_generation_count'],0)
  def test_metric(self):self.assertEqual(exact_match('EUR 120,000','EUR 120,000'),1);self.assertAlmostEqual(token_f1('red blue','red blue'),1)
 if __name__=='__main__':unittest.main()

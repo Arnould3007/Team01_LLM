@@ -13,3 +13,6 @@ __pycache__/
 Thumbs.db
 
 # Note: outputs/ is NOT ignored on purpose, the result files are deliverables.
+
+# Local PA3 API checkpoint
+/outputs/.pa3_resume.sqlite3*

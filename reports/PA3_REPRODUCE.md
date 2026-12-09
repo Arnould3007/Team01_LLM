@@ -1,0 +1,33 @@
+# Reproduce PA3
+
+From the repository root, use a Python environment with supported FAISS wheels.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt 'numpy>=1.26,<3' 'faiss-cpu>=1.8,<2' 'matplotlib>=3.8,<4'
+python -m unittest discover -s tests -p test_pa3.py -v
+python -m src.pipeline pa3 --mode offline
+python -m src.pa3_evidence
+```
+
+With a school account and a Gemini project on the free tier, create a key in Google AI Studio. On macOS zsh, enter the key at the hidden prompt below. The exports apply to this terminal. [Google AI Studio API keys](https://aistudio.google.com/apikey)
+
+```zsh
+read -rs 'OPENAI_API_KEY?Gemini API key (hidden): '
+echo
+export OPENAI_API_KEY
+export OPENAI_BASE_URL='https://generativelanguage.googleapis.com/v1beta/openai/'
+export OPENAI_MODEL='gemini-3.5-flash-lite'
+export EMBED_MODEL='gemini-embedding-001'
+python -m src.pipeline pa3 --mode live
+python -m src.pa3_evidence
+python -m src.pipeline pa4
+unset OPENAI_API_KEY
+```
+
+The first uncached embedding request tests access for this key, model and endpoint. The first generation request tests access to the generation model. If quota interrupts the run, wait for the quota to reset and rerun the same command. Completed requests are cached in ignored `outputs/.pa3_resume.sqlite3`. Keep that file for resumption and use one runner at a time. Expect up to 50 embedding requests, 25 generation requests and two security requests before retries. The SDK retries transient errors up to twice per call. The console logs an error class and HTTP status if the live run stops.
+
+The evidence command creates `outputs/pa3_manual_review.csv` after the first complete answer run. For each question, compare the answer with its cited excerpts in `data/sections_25.jsonl`. Fill `claim_level_support` with `SUPPORTED`, `PARTIAL`, `UNSUPPORTED`, `JUSTIFIED ABSTENTION` or `UNJUSTIFIED ABSTENTION`. In `review_notes` enumerate the claims with the supporting or contradicting excerpt and explain missing qualifications or evidence. Rerun the evidence command to import the manual judgments. Re-review rows if the answer or retrieved IDs change.
+
+Verify the full integrated suite with `python -m unittest discover -s tests -v`. The top-level README documents the existing PA2 timeout-test failure. Running `python -m src.pipeline all --mode offline` now skips PA4 because offline PA3 writes a separate artifact. The PA3 and integrated tests exercise the offline file and the PA4 fixture contract without writing a fixture to the shared canonical hand-off path.

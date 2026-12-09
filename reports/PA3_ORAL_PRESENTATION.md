@@ -1,0 +1,18 @@
+# PA3 oral presentation
+
+## Suggested slides
+
+1. **Question to cited answer** — Show the data, retrieval, generation and audit flow. Trace Q01 to CTR-001::FEES.
+2. **Retrieval evidence** — Show the Hit@3 chart and one miss. Explain how Q15 lost its tie to FEES.
+3. **Citation verification and PA4** — Use the EUR 999 counterexample to distinguish syntactic validation from human support review.
+4. **Trust boundary and security test** — Show where the synthetic marker appears and distinguish the test double from the pending live run.
+
+## Short script
+
+“I built a retrieval pipeline over 25 sections from five synthetic contracts. Q01 asks for Aurora’s annual fixed fee. The supporting FEES section gives EUR 120,000. A grounded answer cites that exact section.
+
+“The original word-overlap retriever found the expected source in the top three for 23 of 25 questions. Both misses asked for a termination section. On Q15, common words pushed two Aurora sections ahead, and source-ID ordering broke the remaining tie against TERMINATION.
+
+“The live runner uses Gemini embeddings and normalizes both the document and query vectors. FAISS then ranks by inner product, which equals cosine similarity for unit vectors. I could verify the ranking mechanics with test vectors. The Gemini retrieval and generation metrics are pending authenticated execution.
+
+“Automatic validation checks whether the answer cites retrieved IDs. A wrong amount can still cite the correct section, so the review checks each claim and condition against the text. My synthetic test appends a harmless marker instruction to an excerpt. The simulated vulnerable response triggered the detector. The live control and attack are pending. Once available, the 25 live answers feed PA4 through the original IDs and schema.”
