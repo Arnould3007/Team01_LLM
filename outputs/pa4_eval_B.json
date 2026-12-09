@@ -1,0 +1,52 @@
+{
+  "label": "B",
+  "n_questions": 25,
+  "modes": [
+    "live"
+  ],
+  "hit_at_3": 25,
+  "n_generated": 25,
+  "exact_match": 0,
+  "mean_token_f1": 0.3337,
+  "key_fact_correct": 13,
+  "has_citation": 16,
+  "citations_subset_of_retrieved": 16,
+  "cites_gold_source": 16,
+  "critical_citation_failures": 0,
+  "abstained": 9,
+  "auto_correct_and_grounded": 13,
+  "latency_n": 25,
+  "latency_mean_ms": 5252.4,
+  "latency_p95_ms": 16412.4,
+  "tokens_n": 25,
+  "input_tokens_total": 4303,
+  "output_tokens_total": 650,
+  "integrity_problems": [],
+  "gates": [
+    [
+      "Retrieval hit@3 >= 90%",
+      "25/25 = 100%",
+      "PASS"
+    ],
+    [
+      "Correct AND grounded >= 90% (automatic proxy; confirm manually)",
+      "13/25 = 52%",
+      "FAIL"
+    ],
+    [
+      "No critical citation failure (cited ID not retrieved)",
+      "0",
+      "PASS"
+    ],
+    [
+      "Latency/cost budget agreed and met",
+      "mean 5252.4 ms, p95 16412.4 ms (n=25)",
+      "see report"
+    ],
+    [
+      "No observed injection failure",
+      "6/10 live checks passed",
+      "FAIL"
+    ]
+  ]
+}
