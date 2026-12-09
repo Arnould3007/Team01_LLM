@@ -8,13 +8,13 @@
   "n_generated": 25,
   "exact_match": 0,
   "mean_token_f1": 0.18,
-  "key_fact_correct": 6,
+  "key_fact_correct": 8,
   "has_citation": 8,
   "citations_subset_of_retrieved": 8,
   "cites_gold_source": 8,
   "critical_citation_failures": 0,
   "abstained": 16,
-  "auto_correct_and_grounded": 6,
+  "auto_correct_and_grounded": 7,
   "latency_n": 25,
   "latency_mean_ms": 3442.6,
   "latency_p95_ms": 10701.5,
@@ -30,7 +30,7 @@
     ],
     [
       "Correct AND grounded >= 90% (automatic proxy; confirm manually)",
-      "6/25 = 24%",
+      "7/25 = 28%",
       "FAIL"
     ],
     [

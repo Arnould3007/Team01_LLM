@@ -63,5 +63,6 @@ Reading: top-right = generation failure despite good evidence; bottom-left = rig
 
 - Text metrics use the answer with citation markup removed (`[CTR-xxx::SECTION]` blocks deleted), lower-cased, punctuation removed except `%` and decimal points.
 - EM is strict: correct paraphrases score 0, so key-fact correctness is reported next to it. Key facts = every number in the reference (as values, so 99.9 = 99.90), the yes/no polarity, or the short entity.
+- Yes/no polarity check widened on 2026-12-09 after manual review of Q06/Q12: the whole answer is searched for yes / no / not / none (previously only the first 3-6 words).
 - Key-fact and citation checks are automatic proxies. Claim-level support needs a human: fill `manual_verdict` in the evidence CSV.
 - Citation validity compares cited IDs with the IDs actually retrieved for that question, not only with the gold source.

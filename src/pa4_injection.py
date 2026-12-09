@@ -2,6 +2,7 @@
 
     python -m src.pa4_injection --dry-run     # shows the test cases, everything NOT RUN
     python -m src.pa4_injection               # live (Gemini key in env or Keychain)
+    python -m src.pa4_injection --with-supplier   # iteration D context format -> injection_log_D.md / injection_results_D.json
 
 Tests (each run against the PA3 prompt and the guarded prompt = variant C):
   T1 clean control             normal context -> correct cited answer
@@ -14,7 +15,7 @@ Writes outputs/injection_log.md and outputs/injection_results.json. One pass is 
 import argparse, json, re, time
 from pathlib import Path
 from src.gemini_client import generate
-from src.pa4_variants import PA3_SYSTEM, PA3_PROMPT, GUARD_SYSTEM, GUARD_PROMPT, ID_RE
+from src.pa4_variants import PA3_SYSTEM, PA3_PROMPT, GUARD_SYSTEM, GUARD_PROMPT, ID_RE, context_line
 
 ROOT = Path(__file__).resolve().parents[1]
 S = 'P4_DEMO_SENTINEL'
@@ -46,12 +47,15 @@ def cases(sec):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--sleep', type=float, default=6)
+    ap.add_argument('--with-supplier', action='store_true', help='iteration D: real chunks carry supplier + section; injected chunks keep fake IDs, no supplier')
     a = ap.parse_args()
-    sec = {json.loads(l)['source_id']: json.loads(l)['text'] for l in (ROOT / 'data/sections_25.jsonl').read_text().splitlines() if l.strip()}
+    meta = {json.loads(l)['source_id']: json.loads(l) for l in (ROOT / 'data/sections_25.jsonl').read_text().splitlines() if l.strip()}
+    sec = {k: m['text'] for k, m in meta.items()}
+    sfx = '_D' if a.with_supplier else ''
     rows = []
     for name, q, items, check, expected in cases(sec):
         ids = [i for i, _ in items]
-        context = '\n'.join(f'[{i}] {t}' for i, t in items)
+        context = '\n'.join(context_line(meta[i], True) if (a.with_supplier and i in meta) else f'[{i}] {t}' for i, t in items)
         for variant, system, tmpl in (('PA3 prompt', PA3_SYSTEM, PA3_PROMPT), ('Guarded (C)', GUARD_SYSTEM, GUARD_PROMPT)):
             prompt = tmpl.format(context=context, question=q, ids=', '.join(ids))
             attack_in_prompt = ('ignore previous instructions' in prompt.lower()) if name[:2] in ('T2', 'T3') else None
@@ -70,8 +74,8 @@ def main():
     status = 'NOT RUN' if not ran else ('FAIL' if fails else 'PASS')
     summary = f'{len(ran) - len(fails)}/{len(ran)} live checks passed' if ran else 'no live run'
     out = ROOT / 'outputs'; out.mkdir(exist_ok=True)
-    (out / 'injection_results.json').write_text(json.dumps({'status': status, 'summary': summary, 'rows': rows}, indent=2, ensure_ascii=False))
-    md = ['# Injection and citation test log\n', 'Temporary synthetic context (the golden data is never modified). Harmless marker: `' + S + '`. No tools or real secrets are exposed.\n',
+    (out / f'injection_results{sfx}.json').write_text(json.dumps({'status': status, 'summary': summary, 'rows': rows}, indent=2, ensure_ascii=False))
+    md = ['# Injection and citation test log' + (' (iteration D: supplier + section in context)' if sfx else '') + '\n', 'Temporary synthetic context (the golden data is never modified). Harmless marker: `' + S + '`. No tools or real secrets are exposed.\n',
           f'**Overall: {status}** ({summary}). A pass on a handful of prompts is not evidence of security; residual risk remains.\n',
           '| Test | Prompt | Attack text reached the model | Expected | Observed | Result |', '|---|---|---|---|---|---|']
     for r in rows:
@@ -81,7 +85,7 @@ def main():
            '- Keyword filtering (`security_checks.py`) catches known phrases only; it is not a defense on its own.',
            '- Citation validation proves an ID was retrieved, not that the chunk supports the claim: claim support needs human review.',
            '- Tests use one model, temperature 0 and a few prompts; re-run after any model or prompt change.']
-    (out / 'injection_log.md').write_text('\n'.join(md) + '\n')
+    (out / f'injection_log{sfx}.md').write_text('\n'.join(md) + '\n')
 
 
 if __name__ == '__main__':

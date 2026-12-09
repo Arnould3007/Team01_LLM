@@ -100,9 +100,10 @@ def key_facts(ref):
 def key_fact_check(answer, ref):
     facts, ans = key_facts(ref), normalize(answer)
     if 'polarity' in facts:
-        words = ans.split()
-        has_yes = 'yes' in words[:3]
-        has_no = 'no' in words[:3] or 'not' in words[:6]
+        # Widened 2026-12-09 (iteration D) after manual review of Q06/Q12: look at the whole answer, not the first words.
+        words = set(ans.split())
+        has_yes = 'yes' in words
+        has_no = bool(words & {'no', 'not', 'none'})
         return int((facts['polarity'] == 'yes' and has_yes and not has_no) or (facts['polarity'] == 'no' and has_no and not has_yes))
     if 'numbers' in facts:
         return int(facts['numbers'] <= numbers(answer))
@@ -265,6 +266,7 @@ def write_md(path, s, rows, cm, gate_rows, answers_path):
     L += ['', '## Method notes\n',
           '- Text metrics use the answer with citation markup removed (`[CTR-xxx::SECTION]` blocks deleted), lower-cased, punctuation removed except `%` and decimal points.',
           '- EM is strict: correct paraphrases score 0, so key-fact correctness is reported next to it. Key facts = every number in the reference (as values, so 99.9 = 99.90), the yes/no polarity, or the short entity.',
+          '- Yes/no polarity check widened on 2026-12-09 after manual review of Q06/Q12: the whole answer is searched for yes / no / not / none (previously only the first 3-6 words).',
           '- Key-fact and citation checks are automatic proxies. Claim-level support needs a human: fill `manual_verdict` in the evidence CSV.',
           '- Citation validity compares cited IDs with the IDs actually retrieved for that question, not only with the gold source.']
     Path(path).write_text('\n'.join(L) + '\n', encoding='utf-8')

@@ -23,6 +23,8 @@ class Scoring(unittest.TestCase):
         self.assertEqual(E.key_fact_check('Yes, it renews automatically', 'Yes'), 1)
         self.assertEqual(E.key_fact_check('No, there is no cap', 'No'), 1)
         self.assertEqual(E.key_fact_check('Yes', 'No'), 0)
+        # iteration D: polarity is found anywhere in the answer (Q06-style phrasing)
+        self.assertEqual(E.key_fact_check('Based on the provided context, there is no contractual cap on variable charges.', 'No'), 1)
 
     def test_f1(self):
         self.assertAlmostEqual(E.token_f1('30 days notice', '30 days'), 0.8)

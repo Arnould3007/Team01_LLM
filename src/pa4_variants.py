@@ -4,6 +4,8 @@
   B  embedding top-3 (gemini-embedding-001, cosine) + PA3 prompt
   C  B + guardrails: hardened prompt (untrusted context, mandatory citation, UNKNOWN) and a
      post-check that removes citations not in the retrieved set; no valid citation -> abstain.
+  D  iteration D (2026-12-09): identical to C, but each context line also carries the supplier and
+     section: '[ID] (Supplier: <supplier>; Section: <section>) <text>'. A/B/C stay the PA3-faithful baseline.
 
     python -m src.pa4_variants --variants A B C          # resumes: already-answered IDs are skipped
 
@@ -39,6 +41,13 @@ def lexical_rank(q, corpus, k=3):
     return [s for _, s in sorted(scored, key=lambda x: (-x[0], x[1]['source_id']))[:k]]
 
 
+def context_line(s, with_supplier=False):
+    """PA3 format '[ID] text'; iteration D adds supplier and section so questions naming a supplier can be matched."""
+    if with_supplier:
+        return f"[{s['source_id']}] (Supplier: {s['supplier']}; Section: {s['section']}) {s['text']}"
+    return '[' + s['source_id'] + '] ' + s['text']
+
+
 def cos(a, b):
     return sum(x * y for x, y in zip(a, b)) / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
 
@@ -55,7 +64,7 @@ def main():
     golden = golden_all[:a.limit]
     out = ROOT / 'outputs'; out.mkdir(exist_ok=True)
     emb_doc = emb_q = None
-    if {'B', 'C'} & set(a.variants):
+    if {'B', 'C', 'D'} & set(a.variants):
         cache = out / 'pa4_embeddings_cache.json'   # embeddings only (not answers), reused between B and C
         if cache.exists():
             d = json.loads(cache.read_text()); emb_doc, emb_q = d['doc'], d['q']
@@ -78,13 +87,13 @@ def main():
                 sims = sorted(((cos(emb_q[i], e), j) for j, e in enumerate(emb_doc)), reverse=True)[:3]
                 top = [corpus[j] for _, j in sims]
             ids = [s['source_id'] for s in top]
-            context = '\n'.join('[' + s['source_id'] + '] ' + s['text'] for s in top)
-            if v == 'C':
+            context = '\n'.join(context_line(s, with_supplier=(v == 'D')) for s in top)
+            if v in ('C', 'D'):
                 g = generate(GUARD_PROMPT.format(context=context, ids=', '.join(ids), question=q['question']), system=GUARD_SYSTEM)
             else:
                 g = generate(PA3_PROMPT.format(context=context, question=q['question']), system=PA3_SYSTEM)
             answer, guard_note = g['text'], ''
-            if v == 'C' and answer is not None:
+            if v in ('C', 'D') and answer is not None:
                 bad = [c for c in ID_RE.findall(answer) if c not in ids]
                 if bad:
                     answer = ID_RE.sub(lambda m: m.group(0) if m.group(0) in ids else 'REMOVED', answer); guard_note = 'removed non-retrieved ' + ','.join(bad)
