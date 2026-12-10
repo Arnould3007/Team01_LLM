@@ -1,0 +1,143 @@
+test_25_questions (test_integrated.IntegratedTests.test_25_questions) ... ok
+test_25_sections (test_integrated.IntegratedTests.test_25_sections) ... ok
+test_50_clauses (test_integrated.IntegratedTests.test_50_clauses) ... ok
+test_metric (test_integrated.IntegratedTests.test_metric) ... ok
+test_pa1 (test_integrated.IntegratedTests.test_pa1) ... ok
+test_pa2 (test_integrated.IntegratedTests.test_pa2) ... ok
+test_pa3 (test_integrated.IntegratedTests.test_pa3) ... ok
+test_pa4 (test_integrated.IntegratedTests.test_pa4) ... ok
+test_full_offline_and_compare (test_pa1_r1a.PA1R1ATests.test_full_offline_and_compare) ... ok
+test_normalization (test_pa1_r1a.PA1R1ATests.test_normalization) ... ok
+test_prompt_no_gold_label_leak (test_pa1_r1a.PA1R1ATests.test_prompt_no_gold_label_leak) ... ok
+test_shared_ids_taxonomy (test_pa1_r1a.PA1R1ATests.test_shared_ids_taxonomy) ... ok
+test_bad_request_no_retry (test_pa2_r1b.TestPA2R1B.test_bad_request_no_retry) ... ok
+test_bounded_timeout_attempts (test_pa2_r1b.TestPA2R1B.test_bounded_timeout_attempts) ... ok
+test_error_retained_as_row (test_pa2_r1b.TestPA2R1B.test_error_retained_as_row) ... ok
+test_fabricated_quote (test_pa2_r1b.TestPA2R1B.test_fabricated_quote) ... ok
+test_five_contracts (test_pa2_r1b.TestPA2R1B.test_five_contracts) ... ok
+test_invalid_category (test_pa2_r1b.TestPA2R1B.test_invalid_category) ... ok
+test_offline_one_row_each (test_pa2_r1b.TestPA2R1B.test_offline_one_row_each) ... ok
+test_review_requires_reason (test_pa2_r1b.TestPA2R1B.test_review_requires_reason) ... ok
+test_shared_sections_25 (test_pa2_r1b.TestPA2R1B.test_shared_sections_25) ... ok
+test_source_id_mismatch (test_pa2_r1b.TestPA2R1B.test_source_id_mismatch) ... ok
+test_three_demo_scenarios (test_pa2_r1b.TestPA2R1B.test_three_demo_scenarios) ... ok
+test_valid_fixture (test_pa2_r1b.TestPA2R1B.test_valid_fixture) ... ok
+test_invalidation (test_pa4_kit.Cache.test_invalidation) ... ok
+test_fabricated_citation_is_critical (test_pa4_kit.Pipeline.test_fabricated_citation_is_critical) ... ok
+test_missing_id_refused (test_pa4_kit.Pipeline.test_missing_id_refused) ... ok
+test_offline_is_not_run (test_pa4_kit.Pipeline.test_offline_is_not_run) ... ok
+test_perfect_synthetic (test_pa4_kit.Pipeline.test_perfect_synthetic) ... ok
+test_cost (test_pa4_kit.Scoring.test_cost) ... ok
+test_em_and_numbers (test_pa4_kit.Scoring.test_em_and_numbers) ... ok
+test_f1 (test_pa4_kit.Scoring.test_f1) ... ok
+test_p95 (test_pa4_kit.Scoring.test_p95) ... ok
+test_polarity (test_pa4_kit.Scoring.test_polarity) ... ok
+test_strip_citations (test_pa4_kit.Scoring.test_strip_citations) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.968s
+
+OK
+zero_shot: 50 rows, offline, C:\Users\Arnould\AppData\Local\Temp\tmpm1x4g1h_\zero_shot_predictions.csv
+few_shot: 50 rows, offline, C:\Users\Arnould\AppData\Local\Temp\tmpm1x4g1h_\few_shot_predictions.csv
+guided: 50 rows, offline, C:\Users\Arnould\AppData\Local\Temp\tmpm1x4g1h_\guided_predictions.csv
+{'variant': 'zero_shot', 'n': 50, 'correct': 30, 'accuracy': '0.600', 'invalid': 14, 'api_errors': 0, 'origin': 'keyword_heuristic_not_llm'}
+{'variant': 'few_shot', 'n': 50, 'correct': 30, 'accuracy': '0.600', 'invalid': 14, 'api_errors': 0, 'origin': 'keyword_heuristic_not_llm'}
+{'variant': 'guided', 'n': 50, 'correct': 30, 'accuracy': '0.600', 'invalid': 14, 'api_errors': 0, 'origin': 'keyword_heuristic_not_llm'}
+WARNING: Offline heuristic results are NOT LLM accuracy measurements.
+# Cache test (offline, deterministic: no API calls, no real savings measured)
+
+Key = SHA-256 of model, prompt version, system prompt, settings, question, ordered retrieved context (IDs + text), access scope. Base key: `9563e77a90917d62…`
+
+| Change | Observed | Expected | Result |
+|---|---|---|---|
+| Same inputs again | HIT (reuse) | HIT | PASS |
+| Source text changed, same source ID (contract amended) | MISS (new call) | MISS | PASS |
+| Retrieved chunks in a different order | MISS (new call) | MISS | PASS |
+| Different model | MISS (new call) | MISS | PASS |
+| Prompt version bumped | MISS (new call) | MISS | PASS |
+| Temperature changed | MISS (new call) | MISS | PASS |
+| Different access scope (other team/user) | MISS (new call) | MISS | PASS |
+| Question re-phrased (same meaning) | MISS (new call) | MISS | PASS |
+
+**100-request simulation** (20 distinct questions × 5): 20 misses, 80 hits, hit rate 80%. This is an upper bound for a workload with that repetition, not a measured saving.
+
+## Discussion
+- **Stale data:** because the source *text* is in the key, an amended contract produces a miss even if its ID is unchanged. Caching on IDs only would serve the old answer.
+- **TTL:** still set an expiry (e.g. 24 h) so model-side changes and policy updates are picked up.
+- **Confidentiality:** the access scope is in the key, so one user/team never receives another's cached answer. Cached answers contain contract data: store encrypted, do not log prompts with real contracts.
+- **Semantic caching** (re-phrased questions) would raise the hit rate but can return a wrong answer for a subtly different question; not used here.
+- **Evaluation runs must be uncached** so latency/cost reflect real calls.
+
+All invalidation checks: **PASS**
+{
+  "label": "t",
+  "n_questions": 25,
+  "modes": [
+    "live"
+  ],
+  "hit_at_3": 25,
+  "n_generated": 25,
+  "exact_match": 25,
+  "mean_token_f1": 1.0,
+  "key_fact_correct": 25,
+  "has_citation": 25,
+  "citations_subset_of_retrieved": 24,
+  "cites_gold_source": 24,
+  "critical_citation_failures": 1,
+  "abstained": 0,
+  "auto_correct_and_grounded": 24,
+  "latency_n": 25,
+  "latency_mean_ms": 100.0,
+  "latency_p95_ms": 100.0,
+  "tokens_n": 25,
+  "input_tokens_total": 5000,
+  "output_tokens_total": 500,
+  "paid_equivalent_cost_usd": 0.00275,
+  "integrity_problems": []
+}
+INTEGRITY PROBLEMS:
+- ID set differs from golden set (missing=['Q25'], extra=[])
+{
+  "label": "t",
+  "n_questions": 25,
+  "modes": [
+    "live"
+  ],
+  "hit_at_3": 25,
+  "n_generated": 0,
+  "latency_n": 25,
+  "latency_mean_ms": 100.0,
+  "latency_p95_ms": 100.0,
+  "tokens_n": 25,
+  "input_tokens_total": 5000,
+  "output_tokens_total": 500,
+  "paid_equivalent_cost_usd": 0.00275,
+  "integrity_problems": []
+}
+{
+  "label": "t",
+  "n_questions": 25,
+  "modes": [
+    "live"
+  ],
+  "hit_at_3": 25,
+  "n_generated": 25,
+  "exact_match": 25,
+  "mean_token_f1": 1.0,
+  "key_fact_correct": 25,
+  "has_citation": 25,
+  "citations_subset_of_retrieved": 25,
+  "cites_gold_source": 25,
+  "critical_citation_failures": 0,
+  "abstained": 0,
+  "auto_correct_and_grounded": 25,
+  "latency_n": 25,
+  "latency_mean_ms": 100.0,
+  "latency_p95_ms": 100.0,
+  "tokens_n": 25,
+  "input_tokens_total": 5000,
+  "output_tokens_total": 500,
+  "paid_equivalent_cost_usd": 0.00275,
+  "integrity_problems": []
+}
