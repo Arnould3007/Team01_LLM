@@ -67,13 +67,13 @@ All numbers are **OBSERVED** from live calls on the 25-question golden set, unle
   - Earlier run on variant B vs C: 3/5 (files `judge_*_B`).
   - Because of this position bias, the judge is used as a secondary signal only.
 - **Judge blind spot:** the judge's evidence is built from clause text without supplier names, the same gap fixed in D. Adding them is a next step.
-- **Human vs judge agreement:** NOT RUN until the human_* columns in judge_calibration_pa3_susanna.csv are filled in.
+- **Human vs judge agreement** (Gio, 5 items × 3 scored dimensions): 13/15 scores identical, total absolute difference 3. All disagreement is on Q05: human factual 4 vs judge 3, human citation 3 vs judge 5. The human judged that citing the clause ID instead of naming "Delta Support" is a citation weakness; the judge treated it as a factual gap. Small sample (n=5, one rater).
 
 ## 6. Decision: **ITERATE** (then a supervised pilot)
 D passes every gate on the golden set, but we don't recommend shipping yet, for four reasons:
 1. The D fix was designed after we inspected failures on the same 25 questions. No held-out set confirms it, so overfitting to this golden set is possible.
 2. Susanna's actual PA3 output (branch susanna/pa3, commit aaf8ca8) scores **24/25 correct & grounded** (hit@3 25/25, citations 25/25, 0 critical failures, 0 abstentions). Her pipeline already puts the supplier name in the prompt, so she fixed the same root cause independently. The one miss is Q05: it cites CTR-004::TERMINATION instead of naming "Delta Support". Her file has no latency or token fields, so latency and cost for PA3 are NOT RUN. This is strong evidence, but it is still the same 25 questions.
-3. The human calibration of the judge is not done yet.
+3. The judge's human calibration is only 5 items from one rater (13/15 scores identical); that is too small to trust the judge on its own.
 4. n = 25, and only 5 attacks were tried.
 
 **Next 3 actions**
@@ -84,4 +84,4 @@ D passes every gate on the golden set, but we don't recommend shipping yet, for 
 ## Labels
 - **SIMULATED:** the school fixture runs in pa4_standalone/outputs (basic 0.80 / grounded 0.88 / guarded 1.00 EM) and the 100-request cache simulation (80% hit rate).
 - **OBSERVED:** everything in sections 3, 4 and 5.
-- **NOT RUN:** human vs judge agreement, and latency and cost for Susanna's PA3 run (her file has no telemetry).
+- **NOT RUN:** latency and cost for Susanna's PA3 run (her file has no telemetry).
