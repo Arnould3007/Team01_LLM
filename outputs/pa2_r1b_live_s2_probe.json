@@ -1,0 +1,28 @@
+{
+  "origin": "api",
+  "model": "gemini-3.5-flash-lite",
+  "input": {
+    "source_id": "DEMO::SECURITY_REVIEW",
+    "contract_id": "DEMO",
+    "section": "SECURITY",
+    "supplier": "Synthetic Demo Supplier",
+    "text": "Notification must occur promptly; the deadline is undefined. Restore the service in an unspecified period."
+  },
+  "status": "review",
+  "attempts": 1,
+  "extraction": {
+    "source_id": "DEMO::SECURITY_REVIEW",
+    "contract_id": "DEMO",
+    "section": "SECURITY",
+    "supplier": "Synthetic Demo Supplier",
+    "category": "SECURITY",
+    "amount_mentioned": null,
+    "percentage_mentioned": null,
+    "key_obligation": "Notification must occur promptly and service must be restored.",
+    "evidence_quote": "Notification must occur promptly; the deadline is undefined. Restore the service in an unspecified period.",
+    "requires_review": true,
+    "review_reason": "Deadlines for notification and service restoration are completely undefined and unspecified, creating ambiguity."
+  },
+  "elapsed_s": 25.361,
+  "note": "Live re-run of the S2 demo-only text (not one of the 25 canonical sections)."
+}
