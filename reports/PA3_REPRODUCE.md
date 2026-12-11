@@ -5,7 +5,7 @@ From the repository root, use a Python environment with supported FAISS wheels. 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt 'numpy>=1.26,<3' 'faiss-cpu>=1.8,<2' 'matplotlib>=3.8,<4'
+python -m pip install -r requirements.txt 'matplotlib>=3.8,<4'
 python -m unittest discover -s tests -p test_pa3.py -v
 python -m src.pipeline pa3 --mode offline
 python -m src.pa3_evidence
