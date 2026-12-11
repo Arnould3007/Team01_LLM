@@ -53,24 +53,28 @@ def build(out=OUT):
         support = review.get("claim_level_support") or ("PENDING MANUAL REVIEW" if answer else "NOT RUN")
         notes = " ".join(filter(None, (BASELINE_NOTES.get(key), review.get("review_notes"))))
         validity = citation_status(answer, ids)
+        verification = review.get("verification_status") or ("PENDING" if answer else "NOT RUN")
         comparison.append(dict(question_id=key, expected_source_id=expected,
                                lexical_top_three=baseline["retrieved_ids"],
                                lexical_hit=expected in baseline["retrieved_ids"],
                                semantic_top_three=ids, semantic_hit=expected in ids if live else "NOT RUN",
                                generated_answer=answer, citation_id_validity=validity,
-                               claim_level_support=support, error_analysis_notes=notes))
+                               claim_level_support=support, verification_status=verification,
+                               error_analysis_notes=notes))
         audit.append(dict(question_id=key, answer=answer, retrieved_ids=ids,
                           cited_ids=CITATION.findall(answer or ""), citation_id_validity=validity,
                           raw_answer=gen.get("raw_answer"), raw_citation_status=gen.get("raw_citation_status"),
                           claim_level_support=support, review_notes=review.get("review_notes"),
                           supporting_excerpt=review.get("supporting_excerpt"),
                           review_origin=review.get("review_origin"),
+                          verification_status=verification,
                           human_verification=review.get("human_verification")))
         review_queue.append(dict(question_id=key, answer=answer, retrieved_ids=ids,
                                  claim_level_support=review.get("claim_level_support"),
                                  review_notes=review.get("review_notes"),
                                  supporting_excerpt=review.get("supporting_excerpt"),
                                  review_origin=review.get("review_origin"),
+                                 verification_status=verification,
                                  human_verification=review.get("human_verification")))
     write_csv(out / "pa3_comparison.csv", comparison)
     write_csv(out / "pa3_citation_audit.csv", audit)
@@ -99,6 +103,7 @@ def build(out=OUT):
                                  status: sum(r["claim_level_support"] == status for r in reviewed)
                                  for status in sorted({r["claim_level_support"] for r in reviewed})
                              },
+                             "ai_verified": sum(r["verification_status"] == "AI_VERIFIED" for r in reviewed),
                              "human_verified": sum(r["human_verification"] == "VERIFIED" for r in reviewed)}
     (out / "pa3_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     return metrics

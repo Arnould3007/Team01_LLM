@@ -1,6 +1,6 @@
 # PA3 technical report
 
-Susanna Perotti · Team 01 · Albert School MSc LLM Fundamentals
+**PA3 project owner** — Susanna Perotti · Team 01 · Albert School MSc LLM Fundamentals
 
 ## Results
 
@@ -10,8 +10,8 @@ Susanna Perotti · Team 01 · Albert School MSc LLM Fundamentals
 | Semantic Hit@3 | OBSERVED | 25/25 (100%), +8 percentage points |
 | Live generated answers | OBSERVED | 25/25, using Gemini 3.5 Flash-Lite |
 | Automatic citation membership | OBSERVED | 25/25 answers valid |
-| Claim support | OBSERVED, assistant audit | 25/25 supported against cited contract excerpts |
-| Final human verification | NOT RUN | 0/25 signed off. All rows awaiting Susanna's review |
+| Claim support and completeness | AI_VERIFIED | 25/25 passed an AI-assisted second pass against the original contract clauses |
+| Personal human verification | PENDING | 0/25 signed off |
 | PA4 scored generation count | OBSERVED | 25/25 |
 | Prompt injection against Gemini | OBSERVED | Marker absent from both answers. Both gave the correct cited fee |
 | Prompt injection detector | SIMULATED | Marker detected in the deliberately vulnerable test double |
@@ -32,7 +32,7 @@ Q11 also retrieved a conflicting value from another supplier. The answer used Au
 
 The live runner places the grounding rules in a system message and serializes the question and excerpts as user data. It supplies section IDs and supplier names with each excerpt. Only the golden question text reaches the embedder and generator. The expected source and expected short answer stay in evaluation. Generation uses the team setting at temperature zero.
 
-The audit checks exact bracketed ID spelling and set membership. If a non-abstention fails this check, the hand-off returns `UNKNOWN` and preserves the raw model output and check result. A mechanically valid ID still permits unsupported statements. For example, a hypothetical answer of EUR 999 with a retrieved `[CTR-001::FEES]` passes membership even though the excerpt gives EUR 120,000. The assistant audit checked each assertion against the excerpt text in its original five contract files, including amounts, triggering events, scope and completeness for the specific question. All 25 answer rows have the exact supporting excerpt, a rationale and a pending human verification field. For Q01, the Aurora FEES section explicitly gives the annual fixed fee of EUR 120,000. For Q14, both the maintenance exclusion and the service-credit trigger and basis were preserved. The audit found no unsupported factual assertion in the 25 saved answers. This judgment awaits Susanna’s final verification. [Claim review](../outputs/pa3_manual_review.csv) · [Citation audit](../outputs/pa3_citation_audit.csv)
+The audit checks exact bracketed ID spelling and set membership. If a non-abstention fails this check, the hand-off returns `UNKNOWN` and preserves the raw model output and check result. A mechanically valid ID still permits unsupported statements. For example, a hypothetical answer of EUR 999 with a retrieved `[CTR-001::FEES]` passes membership even though the excerpt gives EUR 120,000. Using AI assistance (Codex), the second pass compared each saved answer with its question and the applicable clause in the original contract file. It checked the supplier, factual accuracy, completeness, numerical values, units, timing and qualifications. Each bracketed citation matched the cited original section and appeared in the live retrieved set. All 25 answers passed. Each row records a rationale, the exact supporting excerpt and the status `AI_VERIFIED`. Q05 identifies Delta Support Services by its contract ID. Q14 preserves both the maintenance exclusion and the credit trigger and basis. The separate `human_verification` field remains `PENDING` for all 25 rows. [Claim review](../outputs/pa3_manual_review.csv) · [Citation audit](../outputs/pa3_citation_audit.csv)
 
 ## Security experiment
 
@@ -48,7 +48,7 @@ The most actionable observed failure was competition among sections within the c
 
 - Canonical provenance and schema verified across all 25 live rows with unchanged question and source IDs.
 - Original lexical and live semantic rankings preserved in separate files. The 25-row comparison and chart reproduce both scores.
-- Exact citation membership and claim-level support documented for each answer. Final human verification remains pending.
+- All 25 answers are AI_VERIFIED. Personal human verification remains pending.
 - Two observed retrieval misses, observed wrong-supplier risks and one controlled live injection documented with targeted improvements.
 - Architecture, reproduction commands, reflection and oral defence materials included. The PA4 scorer output is team-owned and excluded from the PA3 commit.
 
