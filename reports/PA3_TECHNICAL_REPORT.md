@@ -2,6 +2,10 @@
 
 **PA3 project owner** — Susanna Perotti · Team 01 · Albert School MSc LLM Fundamentals
 
+## Project owner approval
+
+On 11 December 2026, Susanna Perotti, the PA3 project owner, approved the results of the AI-assisted verification. All 25 answers passed the second pass performed using Codex and are marked `AI_VERIFIED`. Personal verification remains `PENDING` on all 25 rows.
+
 ## Results
 
 | Measure | Status | Result |
