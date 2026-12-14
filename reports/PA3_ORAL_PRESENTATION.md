@@ -19,4 +19,4 @@
 
 **Contract identity** — In the offline test, one supplier name matched two contracts, so we recommend filtering retrieval and citations by contract ID.
 
-**Aurora term test** — With two Aurora contracts, the offline simulation gave one validly cited term for an ambiguous question, while both contract-ID questions passed.
+**Aurora term test** — Our offline simulator was designed to return only the first term, so it showed that a valid citation can miss a second contract. The live Gemini follow-up still needs API access.
