@@ -18,3 +18,5 @@
 “Automatic validation checks whether the answer cites retrieved IDs. A wrong amount can still cite the correct section, so the review checks each claim and condition against the text. All 25 saved answers cite retrieved IDs. A second pass using AI assistance checked each answer against the original clauses. All 25 passed, and personal human verification remains pending. In the live synthetic test, Gemini gave the correct fee and citation in both the clean and attacked versions. It did not emit the marker. That is one test case. PA4 read and scored all 25 saved answers through the original IDs and schema.”
 
 **Contract identity** — In the offline test, one supplier name matched two contracts, so we recommend filtering retrieval and citations by contract ID.
+
+**Aurora term test** — With two Aurora contracts, the offline simulation gave one validly cited term for an ambiguous question, while both contract-ID questions passed.

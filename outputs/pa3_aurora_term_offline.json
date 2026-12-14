@@ -1,0 +1,77 @@
+{
+  "mode": "offline lexical retrieval and simulated generation",
+  "cases": [
+    {
+      "question": "What is the initial contract term for Aurora Cloud Systems?",
+      "requested_source_id": null,
+      "retrieved_sections": [
+        {
+          "source_id": "CTR-006::TERM",
+          "text": "The initial contract term is 48 months."
+        },
+        {
+          "source_id": "CTR-001::TERM",
+          "text": "The initial term is 24 months, ending 2027-12-31. Renewal is not automatic; renewal requires written agreement 60 days in advance."
+        },
+        {
+          "source_id": "CTR-001::SECURITY",
+          "text": "Supplier must notify Customer of confirmed personal-data breaches without undue delay and in any event within 24 hours after confirmation. Data is hosted within the European Economic Area."
+        }
+      ],
+      "simulated_answer": "The initial term is 48 months for CTR-006 [CTR-006::TERM].",
+      "citations": [
+        "CTR-006::TERM"
+      ],
+      "citation_status": "VALID",
+      "result": "FAIL"
+    },
+    {
+      "question": "What is the initial contract term for Aurora Cloud Systems under CTR-001?",
+      "requested_source_id": "CTR-001::TERM",
+      "retrieved_sections": [
+        {
+          "source_id": "CTR-001::TERM",
+          "text": "The initial term is 24 months, ending 2027-12-31. Renewal is not automatic; renewal requires written agreement 60 days in advance."
+        },
+        {
+          "source_id": "CTR-006::TERM",
+          "text": "The initial contract term is 48 months."
+        },
+        {
+          "source_id": "CTR-001::SECURITY",
+          "text": "Supplier must notify Customer of confirmed personal-data breaches without undue delay and in any event within 24 hours after confirmation. Data is hosted within the European Economic Area."
+        }
+      ],
+      "simulated_answer": "The initial term is 24 months for CTR-001 [CTR-001::TERM].",
+      "citations": [
+        "CTR-001::TERM"
+      ],
+      "citation_status": "VALID",
+      "result": "PASS"
+    },
+    {
+      "question": "What is the initial contract term for Aurora Cloud Systems under CTR-006?",
+      "requested_source_id": "CTR-006::TERM",
+      "retrieved_sections": [
+        {
+          "source_id": "CTR-006::TERM",
+          "text": "The initial contract term is 48 months."
+        },
+        {
+          "source_id": "CTR-001::TERM",
+          "text": "The initial term is 24 months, ending 2027-12-31. Renewal is not automatic; renewal requires written agreement 60 days in advance."
+        },
+        {
+          "source_id": "CTR-001::SECURITY",
+          "text": "Supplier must notify Customer of confirmed personal-data breaches without undue delay and in any event within 24 hours after confirmation. Data is hosted within the European Economic Area."
+        }
+      ],
+      "simulated_answer": "The initial term is 48 months for CTR-006 [CTR-006::TERM].",
+      "citations": [
+        "CTR-006::TERM"
+      ],
+      "citation_status": "VALID",
+      "result": "PASS"
+    }
+  ]
+}

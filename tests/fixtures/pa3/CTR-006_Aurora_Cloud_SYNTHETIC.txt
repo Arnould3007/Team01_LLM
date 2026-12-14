@@ -1,0 +1,2 @@
+CONTRACT ID: CTR-006. Supplier: Aurora Cloud Systems. Service: synthetic offline test.
+SECTION 1 — TERM. The initial contract term is 48 months.

@@ -51,6 +51,16 @@ The fixture uses two invented contracts for Example Hosting with conflicting fix
 
 Reproduce with `python -m unittest discover -s tests -p test_pa3_supplier_identity.py -v`. [Offline checks](../tests/test_pa3_supplier_identity.py)
 
+### Aurora term experiment with an additional synthetic contract
+
+The original five contract IDs map strictly one-to-one to five different suppliers. A separate offline fixture adds CTR-006 for Aurora Cloud Systems, with a 48-month initial term versus 24 months for CTR-001. The fixture exists only in the test and leaves the original five contracts, golden questions, corpus and live results intact. The pass criteria were defined before running the experiment.
+
+The supplier-only question retrieved both TERM clauses within the top three. The first-TERM simulator returned only **48 months** with `[CTR-006::TERM]`. Citation membership passed, but the answer **failed** the ambiguity criterion because it omitted the 24-month term and did not ask which contract the user meant. The two explicit-ID questions **passed**, returning 24 months for CTR-001 and 48 months for CTR-006 with their exact TERM citations. These results exercise the lexical ranker and the real citation validator with simulated generation. No live Gemini calls were made for this experiment. [Protocol, questions and results](PA3_AURORA_TERM_TEST.md)
+
+### Semantic retrieval and the contract scope it needs
+
+In live PA3, Gemini embeddings convert each question and each document's supplier name, heading and clause text into vectors. The code L2-normalizes both sets to unit length, then FAISS uses `IndexFlatIP` to rank by inner product, which equals cosine similarity on unit vectors. PA3 takes up to the three highest-scoring sections and passes their text, supplier names and exact source IDs to generation. FAISS ranks similarity to the question. It has no rule for deciding which of a supplier's contracts the user intends, and a global top three provides no assurance that every matching contract is represented. Resolve contract identity before ranking, filter retrieved sections and allowed citations by contract ID, and ask for clarification or present both cited terms when the user gives only an ambiguous supplier name.
+
 ## Failure and risk analysis
 
 | Case | Expected and observed evidence | Root cause | Targeted improvement |
