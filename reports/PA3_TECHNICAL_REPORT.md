@@ -22,6 +22,35 @@ On 11 December 2026, Susanna Perotti, the PA3 project owner, approved the result
 
 The corpus has five synthetic contracts, 25 sections and 25 golden questions. Hit@3 credits the presence of the single canonical expected source anywhere in the three returned IDs. It measures neither relevance coverage for multi-contract questions nor generation quality. See [comparison CSV](../outputs/pa3_comparison.csv), [metrics](../outputs/pa3_metrics.json) and [retrieval chart](../outputs/pa3_hit_at_3.png).
 
+## Contract identity and supplier names
+
+The five original contract headers have unique contract IDs and unique supplier names. All 25 indexed sections agree with those headers on supplier, contract ID and source file. Each section has a unique source ID composed of the contract ID and section type. The original corpus therefore lets a full supplier name identify one contract. That is a property of this dataset.
+
+| Contract ID | Supplier |
+|---|---|
+| CTR-001 | Aurora Cloud Systems |
+| CTR-002 | Boreal Analytics Ltd |
+| CTR-003 | Cedar Networks GmbH |
+| CTR-004 | Delta Support Services |
+| CTR-005 | Evergreen AI Solutions |
+
+**Retrieval and validation.** Lexical ranking uses supplier name, contract ID, section heading and text as token inputs. A full supplier-name or contract-ID match adds a bonus. The bonus can apply to multiple contracts because ranking has no contract filter. The live semantic retriever embeds supplier name, heading and clause text. Its indexed document string omits the contract ID, and FAISS ranks globally without an ID filter. Generation sees the retrieved text, supplier name and exact source ID. Citation validation checks bracketed contract-and-section IDs for exact membership in the retrieved set. It does not check the supplier name, contract scope of the question or whether the claim follows from the cited clause.
+
+### Separate synthetic offline test
+
+The fixture uses two invented contracts for Example Hosting with conflicting fixed annual fees. CTR-901 charges EUR 100, and CTR-902 charges EUR 200. It uses the existing lexical ranker and citation validator in memory. It does not change the original source files, corpus, outputs or live metrics.
+
+| Check | Observed offline result |
+|---|---|
+| Ask for the supplier's annual fee by name | Both fee clauses tie. The source-ID tie-break orders CTR-901 before CTR-902 even when the fixture order is reversed. |
+| Ask for the annual fee of CTR-902 by ID | CTR-902 ranks first, but CTR-901 remains in the retrieved set. |
+| Cite CTR-901 and its EUR 100 fee in an answer to the CTR-902 question | Citation status is VALID while both contracts are retrieved. It is INVALID when only CTR-902 is allowed. |
+| Cite CTR-902 with its EUR 200 fee, or use a supplier name in brackets | The exact CTR-902 source ID passes. The bracketed supplier name fails. |
+
+**Limitations and recommendation.** This fixture isolates a lexical ranking and citation membership failure mode. Its hand-written answer does not measure live generation or Gemini embedding behavior with duplicate suppliers. The original live benchmark did not exercise duplicate supplier names. Resolve explicit contract IDs to metadata before ranking. When a supplier name maps to multiple contracts, request the contract ID or another identifying detail, such as an effective date. Filter retrieval and allowed citations to the resolved contract IDs, and check claim support within that scope. For an explicit comparison, allow all requested IDs.
+
+Reproduce with `python -m unittest discover -s tests -p test_pa3_supplier_identity.py -v`. [Offline checks](../tests/test_pa3_supplier_identity.py)
+
 ## Failure and risk analysis
 
 | Case | Expected and observed evidence | Root cause | Targeted improvement |

@@ -16,3 +16,5 @@
 “The live runner uses Gemini embeddings and normalizes both the document and query vectors. FAISS then ranks by inner product, which equals cosine similarity for unit vectors. The live semantic retriever found all 25 expected sources in the top three, an improvement of eight percentage points. Q15 and Q20 both moved to rank one.
 
 “Automatic validation checks whether the answer cites retrieved IDs. A wrong amount can still cite the correct section, so the review checks each claim and condition against the text. All 25 saved answers cite retrieved IDs. A second pass using AI assistance checked each answer against the original clauses. All 25 passed, and personal human verification remains pending. In the live synthetic test, Gemini gave the correct fee and citation in both the clean and attacked versions. It did not emit the marker. That is one test case. PA4 read and scored all 25 saved answers through the original IDs and schema.”
+
+**Contract identity** — In the offline test, one supplier name matched two contracts, so we recommend filtering retrieval and citations by contract ID.
