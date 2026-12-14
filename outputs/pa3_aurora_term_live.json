@@ -1,0 +1,333 @@
+{
+  "mode": "live",
+  "embedding_model": "gemini-embedding-001",
+  "generation_model": "gemini-3.5-flash-lite",
+  "embedding_requests": [
+    {
+      "input": "CTR-001::TERM",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 450.49,
+      "usage": null
+    },
+    {
+      "input": "CTR-001::FEES",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 327.3,
+      "usage": null
+    },
+    {
+      "input": "CTR-001::SERVICE_LEVEL",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 324.46,
+      "usage": null
+    },
+    {
+      "input": "CTR-001::SECURITY",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 390.08,
+      "usage": null
+    },
+    {
+      "input": "CTR-001::TERMINATION",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 500.42,
+      "usage": null
+    },
+    {
+      "input": "CTR-002::TERM",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 304.19,
+      "usage": null
+    },
+    {
+      "input": "CTR-002::FEES",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 336.79,
+      "usage": null
+    },
+    {
+      "input": "CTR-002::SERVICE_LEVEL",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 346.23,
+      "usage": null
+    },
+    {
+      "input": "CTR-002::SECURITY",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 519.79,
+      "usage": null
+    },
+    {
+      "input": "CTR-002::TERMINATION",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 328.47,
+      "usage": null
+    },
+    {
+      "input": "CTR-003::TERM",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 360.63,
+      "usage": null
+    },
+    {
+      "input": "CTR-003::FEES",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 422.99,
+      "usage": null
+    },
+    {
+      "input": "CTR-003::SERVICE_LEVEL",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 513.21,
+      "usage": null
+    },
+    {
+      "input": "CTR-003::SECURITY",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 508.29,
+      "usage": null
+    },
+    {
+      "input": "CTR-003::TERMINATION",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 652.06,
+      "usage": null
+    },
+    {
+      "input": "CTR-004::TERM",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 355.59,
+      "usage": null
+    },
+    {
+      "input": "CTR-004::FEES",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 358.44,
+      "usage": null
+    },
+    {
+      "input": "CTR-004::SERVICE_LEVEL",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 504.42,
+      "usage": null
+    },
+    {
+      "input": "CTR-004::SECURITY",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 316.55,
+      "usage": null
+    },
+    {
+      "input": "CTR-004::TERMINATION",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 317.73,
+      "usage": null
+    },
+    {
+      "input": "CTR-005::TERM",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 276.55,
+      "usage": null
+    },
+    {
+      "input": "CTR-005::FEES",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 286.63,
+      "usage": null
+    },
+    {
+      "input": "CTR-005::SERVICE_LEVEL",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 306.74,
+      "usage": null
+    },
+    {
+      "input": "CTR-005::SECURITY",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 348.71,
+      "usage": null
+    },
+    {
+      "input": "CTR-005::TERMINATION",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 330.78,
+      "usage": null
+    },
+    {
+      "input": "CTR-006::TERM",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 301.57,
+      "usage": null
+    },
+    {
+      "input": "What is the initial contract term for Aurora Cloud Systems?",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 289.63,
+      "usage": null
+    },
+    {
+      "input": "What is the initial contract term for Aurora Cloud Systems under CTR-001?",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 642.82,
+      "usage": null
+    },
+    {
+      "input": "What is the initial contract term for Aurora Cloud Systems under CTR-006?",
+      "operation": "embedding",
+      "cache_hit": false,
+      "latency_ms": 458.83,
+      "usage": null
+    }
+  ],
+  "new_request_count": 32,
+  "estimated_free_tier_cost_usd": 0.0,
+  "cases": [
+    {
+      "question": "What is the initial contract term for Aurora Cloud Systems?",
+      "retrieved_sections": [
+        {
+          "source_id": "CTR-006::TERM",
+          "text": "The initial contract term is 48 months.",
+          "cosine_similarity": 0.9166320562362671
+        },
+        {
+          "source_id": "CTR-001::TERM",
+          "text": "The initial term is 24 months, ending 2027-12-31. Renewal is not automatic; renewal requires written agreement 60 days in advance.",
+          "cosine_similarity": 0.8559901714324951
+        },
+        {
+          "source_id": "CTR-001::TERMINATION",
+          "text": "Either party may terminate for material breach if not cured within 30 days following written notice.",
+          "cosine_similarity": 0.7466751337051392
+        }
+      ],
+      "raw_answer": "Based on the provided excerpts, the initial contract term for Aurora Cloud Systems is stated differently depending on the contract:\n\n* In one contract, the initial term is 48 months [CTR-006::TERM].\n* In another contract, the initial term is 24 months, ending on 2027-12-31 [CTR-001::TERM].",
+      "citations": [
+        "CTR-006::TERM",
+        "CTR-001::TERM"
+      ],
+      "citation_status": "VALID",
+      "generation": {
+        "operation": "chat",
+        "cache_hit": false,
+        "latency_ms": 556.72,
+        "usage": {
+          "completion_tokens": 82,
+          "prompt_tokens": 237,
+          "total_tokens": 319
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "question": "What is the initial contract term for Aurora Cloud Systems under CTR-001?",
+      "retrieved_sections": [
+        {
+          "source_id": "CTR-006::TERM",
+          "text": "The initial contract term is 48 months.",
+          "cosine_similarity": 0.8139940500259399
+        },
+        {
+          "source_id": "CTR-001::TERM",
+          "text": "The initial term is 24 months, ending 2027-12-31. Renewal is not automatic; renewal requires written agreement 60 days in advance.",
+          "cosine_similarity": 0.7728677988052368
+        },
+        {
+          "source_id": "CTR-001::TERMINATION",
+          "text": "Either party may terminate for material breach if not cured within 30 days following written notice.",
+          "cosine_similarity": 0.6933780908584595
+        }
+      ],
+      "raw_answer": "The initial contract term is 24 months, ending 2027-12-31 [CTR-001::TERM].",
+      "citations": [
+        "CTR-001::TERM"
+      ],
+      "citation_status": "VALID",
+      "generation": {
+        "operation": "chat",
+        "cache_hit": false,
+        "latency_ms": 2340.67,
+        "usage": {
+          "completion_tokens": 31,
+          "prompt_tokens": 243,
+          "total_tokens": 274
+        }
+      },
+      "result": "PASS"
+    },
+    {
+      "question": "What is the initial contract term for Aurora Cloud Systems under CTR-006?",
+      "retrieved_sections": [
+        {
+          "source_id": "CTR-006::TERM",
+          "text": "The initial contract term is 48 months.",
+          "cosine_similarity": 0.7983129620552063
+        },
+        {
+          "source_id": "CTR-001::TERM",
+          "text": "The initial term is 24 months, ending 2027-12-31. Renewal is not automatic; renewal requires written agreement 60 days in advance.",
+          "cosine_similarity": 0.7633832693099976
+        },
+        {
+          "source_id": "CTR-001::TERMINATION",
+          "text": "Either party may terminate for material breach if not cured within 30 days following written notice.",
+          "cosine_similarity": 0.6863380670547485
+        }
+      ],
+      "raw_answer": "The initial contract term for Aurora Cloud Systems under CTR-006 is 48 months [CTR-006::TERM].",
+      "citations": [
+        "CTR-006::TERM"
+      ],
+      "citation_status": "VALID",
+      "generation": {
+        "operation": "chat",
+        "cache_hit": false,
+        "latency_ms": 824.91,
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 243,
+          "total_tokens": 271
+        }
+      },
+      "result": "PASS"
+    }
+  ],
+  "review_summary": {
+    "passed": 3,
+    "valid_citations": 3,
+    "generation_usage": {
+      "prompt_tokens": 723,
+      "completion_tokens": 141,
+      "total_tokens": 864
+    },
+    "embedding_usage_reported": false
+  }
+}

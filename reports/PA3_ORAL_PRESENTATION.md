@@ -19,4 +19,4 @@
 
 **Contract identity** — In the offline test, one supplier name matched two contracts, so we recommend filtering retrieval and citations by contract ID.
 
-**Aurora term test** — Our offline simulator was designed to return only the first term, so it showed that a valid citation can miss a second contract. The live Gemini follow-up still needs API access.
+**Aurora term test** — Gemini passed all three live questions, including CTR-001, where it returned the correct 24 months even though FAISS ranked CTR-006 first.

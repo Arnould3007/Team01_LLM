@@ -29,11 +29,25 @@ Run from the repo root with `PYTHONPATH=. python3 tests/pa3_aurora_term_experime
 Resolve an explicit contract ID against metadata before ranking and restrict both retrieval and citation validation to that contract. When a supplier has multiple contracts and the user supplies no ID, ask which contract they mean or return every applicable contract term with its own citation when the evidence covers them all. A global top three may omit some contracts, so check supplier-to-contract coverage before taking the second option.
 
 
-## Live baseline status
+## Observed live baseline
 
-**NOT RUN** — The production client stopped before issuing a request because `OPENAI_API_KEY` was unavailable. No compatible production cache was found locally. There are no live retrieval scores, answers, token counts, latencies, costs or PASS/FAIL judgments for these three questions.
+The isolated runner used the unchanged Gemini embedding, normalized FAISS cosine top-3 retrieval, and Gemini 3.5 Flash-Lite generation pipeline with the original prompt and citation validator. **All three live answers passed the predefined criteria and all three passed citation validation.**
 
-The isolated runner reuses the protocol above and calls `semantic_top_three`, `grounded_answer` and `citation_status` from the existing PA3 implementation. It records FAISS's returned cosine scores, the raw Gemini responses, the original validator's result, SDK call latency and provider-reported token usage when available. The latency includes SDK retries. A compatible production cache can be provided read-only. Reused vectors do not incur new requests, and imported cache entries do not contain historical usage or latency. Without a compatible cache, the planned run uses 29 embedding requests (26 sections and three questions) and three generation requests, before SDK retries. Run only with an authorized Gemini Developer API free-tier project. The reported free-tier estimate applies to those requests.
+| Question scope | Ranked top three (cosine similarity) | Gemini answer | Generation latency | Prompt / output tokens | Result |
+|---|---|---|---:|---:|---|
+| Aurora, no ID | CTR-006::TERM (0.9166), CTR-001::TERM (0.8560), CTR-001::TERMINATION (0.7467) | 48 months [CTR-006::TERM] and 24 months [CTR-001::TERM] | 556.72 ms | 237 / 82 | PASS |
+| Aurora under CTR-001 | CTR-006::TERM (0.8140), CTR-001::TERM (0.7729), CTR-001::TERMINATION (0.6934) | 24 months [CTR-001::TERM] | 2,340.67 ms | 243 / 31 | PASS |
+| Aurora under CTR-006 | CTR-006::TERM (0.7983), CTR-001::TERM (0.7634), CTR-001::TERMINATION (0.6863) | 48 months [CTR-006::TERM] | 824.91 ms | 243 / 28 | PASS |
+
+For the explicit CTR-001 question, **FAISS ranked CTR-006 first**, but Gemini selected the second-ranked CTR-001 clause and returned **24 months** with its correct citation. For the supplier-only question, the live model gave both terms, while the offline first-TERM simulator was designed to return only one. Both ID questions passed under both setups. These runs differ in retrieval and generation, so they do not isolate the effect of either component.
+
+The runner recorded **32 uncached requests** (29 embeddings for 26 sections and three queries, plus three generation requests). The generation responses reported **723 prompt and 141 completion tokens**, for 864 total. Embedding token usage was unavailable in the recorded API responses. The estimated free-tier cost was **USD 0.00**. Latency is elapsed SDK call time, and the request count reflects logical calls rather than transport-level retry accounting. [Full live evidence](../outputs/pa3_aurora_term_live.json)
+
+This is one run on three queries and one synthetic second contract. Both TERM clauses appeared in every top three. The run did not test a case where an applicable contract was absent from the retrieved set, and only the two-term branch of the ambiguity criterion was exercised. The explicit CTR-001 rank reversal remains a retrieval limitation despite the correct generated answer. Contract-ID filtering and ambiguity checks remain recommended.
+
+## Reproduction
+
+The runner can load compatible cached embeddings read-only. Reused vectors do not incur new requests. Imported cache entries lack historical usage and latency.
 
 Run from the repo root after installing the PA3 dependencies and setting the free-tier key:
 
